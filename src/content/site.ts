@@ -1,4 +1,4 @@
-// DRAFT: every line comes from the CV (src/content/cv.html); Ketan approves the copy before publishing.
+// Every line comes from the CV (src/content/cv.html). Copy approved by Ketan, Dec 2026.
 
 export type CaseStudy = {
   slug: string;
@@ -19,7 +19,6 @@ export const profile = {
   name: "Ketan Bhangale",
   title: "Principal AI Engineer",
   location: "Mumbai, India",
-  // DRAFT placeholder: final headline is chosen with Ketan in review.
   headline: "I build LLM systems that hold up in production: RAG with real evaluation, agents, and the operations around them.",
   intro:
     "Principal AI Engineer with 3 years of production software experience. I build LLM and RAG pipelines with retrieval evaluation, agentic chat with role-based access, and the Azure stack around them. Before AI, I shipped React Native and React apps to the Play Store and App Store, which shapes how I build the user end of AI systems as much as the model end.",
