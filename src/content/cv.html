@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Ketan Bhangale - Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 12mm 15mm 12mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Open Sans", Arial, sans-serif; font-size: 9.9pt; line-height: 1.33; color: #111; margin: 0; }
+  h1 { text-align: center; color: #4a86e8; font-size: 18pt; margin: 0; letter-spacing: .3px; }
+  .title { text-align: center; font-weight: 700; font-size: 11pt; margin-top: 1px; }
+  .contact { text-align: center; margin: 3px 0 2px; }
+  .contact a { color: #111; text-decoration: none; white-space: nowrap; }
+  .contact { font-size: 9.6pt; }
+  .proj, .role { break-after: avoid; }
+  h2 { color: #4a86e8; font-size: 10.6pt; margin: 11px 0 4px; text-transform: uppercase; }
+  p { margin: 0 0 4px; text-align: justify; }
+  ul { margin: 2px 0 6px; padding-left: 20px; }
+  li { margin: 0 0 3px; text-align: justify; }
+  .role { margin: 6px 0 2px; }
+  .proj { margin: 6px 0 2px; }
+  .proj b { font-weight: 700; }
+  .stack { font-style: italic; }
+  .avoid { break-inside: avoid; }
+</style></head>
+<body>
+<h1>KETAN BHANGALE</h1>
+<div class="title">Principal AI Engineer | LLM, RAG &amp; Agentic AI Systems | Full-Stack</div>
+<div class="contact">Mumbai, Maharashtra, India | ketanbhangale21@gmail.com | <a href="https://www.linkedin.com/in/ketan-bhangale21/">linkedin.com/in/ketan-bhangale21</a></div>
+
+<h2>Professional Summary</h2>
+<p>Principal AI Engineer with 3 years of production software experience, now building AI products that run in production: LLM and RAG pipelines over enterprise email with retrieval evaluation, agentic chat with role-based access control, and the Azure stack around them. Before AI, shipped React Native and React apps to the Play Store and App Store at Mphasis, a background that shapes how I build the user end of AI systems as much as the model end.</p>
+
+<h2>Core Technical Competencies</h2>
+<ul>
+  <li><b><i>AI &amp; LLM:</i></b> <i>Large Language Models, Retrieval-Augmented Generation (RAG), Agentic AI, LangChain, LangGraph, Azure OpenAI, Prompt Engineering, RAG evaluation (golden sets, grounding), Langfuse (LLM observability), Langflow</i></li>
+  <li><b><i>Backend &amp; Data:</i></b> <i>Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL / pgvector, Alembic, Azure Service Bus (dead-letter queues), Microsoft Graph API (webhooks), REST APIs</i></li>
+  <li><b><i>Frontend &amp; Mobile:</i></b> <i>React Native, React.js, Next.js, TypeScript, JavaScript (ES6+), Redux Toolkit, Tailwind CSS, Flutter (Web), Android Studio, Xcode</i></li>
+  <li><b><i>Cloud &amp; Platforms:</i></b> <i>Microsoft Azure (deployment and production operations), Docker, Firebase (Auth, Firestore, Cloud Functions, FCM, App Check), Razorpay</i></li>
+  <li><b><i>Architecture &amp; Practices:</i></b> <i>Role-based access control, audit logging, multi-tenant data isolation, offline-first sync, MVVM, CI/CD, code review, Agile/Scrum, Git/GitHub, JIRA, Cursor</i></li>
+</ul>
+
+<h2>Professional Experience</h2>
+<div class="role"><b>Itomata Software Products and Services LLP</b> | <i>Principal AI Engineer</i> | India | Aug 2026 – Present</div>
+
+<div class="proj"><b>Project: Logistics AI Platform</b> (Aug 2026 – Present) <span class="stack">Tech Stack: Python, FastAPI, PostgreSQL / pgvector, LangChain, LangGraph, Azure OpenAI, Azure Service Bus, Microsoft Graph, Langfuse, React</span></div>
+<ul>
+  <li><b>Production AI Platform:</b> Production LLM/RAG system for a freight-forwarding client. Inbound email arrives through Microsoft Graph webhooks and Azure Service Bus, LLMs classify intent and extract shipment, quotation and invoice details, and staff search everything through an agentic chat with citations.</li>
+  <li><b>RAG Architecture &amp; Evaluation:</b> Re-architected the RAG layer behind a facade with ports and enforced package boundaries, after building a real-data golden set and retrieval evaluation to baseline grounding first; shipped the rebuilt RAG chat to production in Nov 2026.</li>
+  <li><b>Access Control Performance:</b> Cut desk users' Inbox load from <b>150+ s to ~12 s</b> with identical visibility, and fixed mail-chain visibility rules (forwards, removals, drop-offs) so chat and dashboards show each user only the mail they are allowed to see.</li>
+  <li><b>LLM Reliability &amp; Observability:</b> Handled Azure OpenAI content-filter blocks so blocked mails no longer loop or dead-letter; named every LLM call so Langfuse splits cost by pipeline step; added a watchdog that restarts hung queue consumers.</li>
+  <li><b>License Enforcement:</b> Built a license kill switch with a backend gate and a suspended-state UI.</li>
+  <li><b>Production Operations:</b> Azure releases and release notes, Alembic migrations, a DLQ inspector and recovery runbook, a SQLite-to-Azure PostgreSQL migration, and a hardened Microsoft Graph client for reconciliation.</li>
+  <li><b>Code Review &amp; Delivery:</b> Reviewed and merged teammates' features, including the role-grant and audit-log access model; production rollout planning, client bug triage and requirements mapping.</li>
+</ul>
+
+<div class="proj avoid"><b>Project: ReMeDi ECG (CardiVU PRO)</b> (Oct 2025 – Present) <span class="stack">Tech Stack: React Native, TypeScript, Next.js 15, Firebase (Auth, Firestore, Cloud Functions, Storage), Razorpay, Reanimated, Tailwind CSS, ECharts, Firebase App Check, ABHA APIs</span></div>
+<ul>
+  <li><b>Multi-Tenant Architecture &amp; RBAC:</b> Architected a full-stack monorepo telecardiology platform (React Native app CardiVU PRO plus Next.js dashboards) on a multi-tenant Firestore model securing patient data across 5 roles (Super Admin, Hospital Admin, Doctor, Nurse, Cardiologist) with Firebase Auth custom claims and strict security rules.</li>
+  <li><b>Hardware Integration:</b> Integrated the iCare ECG hardware SDK via an Android native bridge (Intents/FileProvider) to capture live 12-lead ECG readings; phone OTP login, TPIN verification and subscription management.</li>
+  <li><b>Offline-First Sync:</b> Built an offline-first sync engine with local caching and write queues, so staff can capture ECGs in low-connectivity areas and data syncs when the network returns.</li>
+  <li><b>Backend, Payments &amp; Compliance:</b> Cloud Functions for automated PDF reports, encrypted TPIN management (bcrypt) and server-side Razorpay signature verification; ABHA API integration for provider registration.</li>
+</ul>
+
+<div class="role"><b>Mphasis</b> | <i>Associate Software Engineer (Mobile)</i> | India | Nov 2023 – Aug 2026</div>
+
+<div class="proj"><b>Project: Walaa Digital Insurance App</b> (Apr 2024 – Aug 2026) <span class="stack">Tech Stack: React Native, TypeScript, Redux Toolkit (RTK), Firebase, REST APIs, Axios</span></div>
+<ul>
+  <li><b>Architecture &amp; MVVM:</b> Architected the client app on the MVVM pattern, decoupling insurance business logic from UI components for clean testing boundaries and modular maintainability.</li>
+  <li><b>Insurance Core Modules:</b> Engineered onboarding, real-time premium estimation, policy lifecycle and secure document modules, with secure REST client wrappers for policies and claims and FCM push workflows for alerts and renewals.</li>
+  <li><b>Production Readiness:</b> Performance tuning, bundle size optimization and native profiling ahead of launch, reducing application load failures by 20%.</li>
+  <li><b>AI-Accelerated Engineering:</b> Used AI coding tools (Cursor, Antigravity) to speed up prototyping, generate unit tests and refactor legacy TypeScript.</li>
+</ul>
+
+<div class="proj"><b>Project: Estimator Web App</b> (Internal Enterprise Tool, Apr 2025 – Jun 2025) <span class="stack">Tech Stack: Flutter (Web), Langflow, LLM Integration, Python, Prompt Engineering</span></div>
+<ul>
+  <li><b>AI Integration:</b> Built an AI-driven internal scoping tool that generates technical specifications, timeline projections and effort breakdowns from natural-language input, with dynamic form generation in Flutter.</li>
+</ul>
+
+<div class="proj"><b>Project: Sales App</b> (Internal Corporate Event, Mar 2025 – May 2025) <span class="stack">Tech Stack: React Native, JavaScript, Firebase Auth, Cloud Firestore, Firebase App Distribution</span></div>
+<ul>
+  <li><b>Enterprise Delivery:</b> Built and shipped a social app for an internal sales summit used by <b>300+ attendees</b>: live photo feed, likes and comments, session timetables, venue maps, and access control with Firebase Auth and Firestore rules.</li>
+</ul>
+
+<h2>Independent Projects</h2>
+<div class="proj"><b>Vastuprad (vastuprad.com)</b> (Freelance, Nov 2026) <span class="stack">Tech Stack: Next.js 16, React 19, next-intl, Firebase (App Hosting, Firestore), Google Places API, Google Cloud Translation, Vitest</span></div>
+<ul>
+  <li><b>Live Business Website:</b> Built and deployed a trilingual (Hindi, English, Marathi) website for a Vastu and astrology consultancy, with consultation bookings, puja orders, astrology calculation tools and an admin for daily content with one-click translation into Hindi and Marathi.</li>
+  <li><b>Production Hardening:</b> Security headers, Firestore rules, localized SEO (hreflang, sitemap), live Google reviews, and tests including golden-reference checks for the calculation tools.</li>
+</ul>
+
+<div class="avoid">
+<h2>Education</h2>
+<p><b>Master of Computer Applications (MCA)</b> | Jun 2020 – Sep 2022 <i>Sandip University, Nashik, India</i> | <b>CGPA: 8.78 / 10</b></p>
+<p><b>Bachelor of Computer Applications (BCA)</b> | Jun 2017 – Apr 2020 <i>Devi Ahilya Vishwavidyalaya, Indore, India</i> | <b>CGPA: 8.47 / 10</b></p>
+
+<h2>Languages</h2>
+<p><b>English:</b> Full professional proficiency &nbsp;|&nbsp; <b>Hindi:</b> Native &nbsp;|&nbsp; <b>Marathi:</b> Native &nbsp;|&nbsp; <b>German:</b> Beginner / A1 (in progress)</p>
+</div>
+</body></html>
