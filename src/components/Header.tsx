@@ -13,8 +13,8 @@ export function Header() {
         <Link href="/#experience">Experience</Link>
         <a href={profile.links.cv}>CV</a>
         <a href="#contact">Contact</a>
-        <ThemeToggle />
       </nav>
+      <ThemeToggle />
     </header>
   );
 }
