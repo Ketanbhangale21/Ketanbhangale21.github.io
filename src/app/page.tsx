@@ -1,69 +1,43 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { CaseCard } from "@/components/CaseCard";
+import { Timeline } from "@/components/Timeline";
+import { caseStudies, earlierWork, education, experience, profile } from "@/content/site";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero">
+        <h1>{profile.headline}</h1>
+        <p className="role">
+          {profile.title} · {profile.location}
+        </p>
+        <p className="muted lede">{profile.intro}</p>
+      </section>
+
+      <section id="work" aria-labelledby="work-h">
+        <h2 id="work-h">Selected work</h2>
+        <div className="cards">
+          {caseStudies.map((c) => (
+            <CaseCard key={c.slug} c={c} />
+          ))}
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="experience" aria-labelledby="exp-h">
+        <h2 id="exp-h">Experience</h2>
+        <Timeline roles={experience} education={education} />
+      </section>
+
+      <section id="earlier" aria-labelledby="earlier-h">
+        <h2 id="earlier-h">Earlier work</h2>
+        <ul className="earlier">
+          {earlierWork.map((e) => (
+            <li key={e.title}>
+              <h3>{e.title}</h3>
+              <p className="muted">{e.line}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

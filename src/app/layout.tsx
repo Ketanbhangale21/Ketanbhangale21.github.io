@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import { profile } from "@/content/site";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -19,7 +21,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header />
+        <main className="wrap">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
