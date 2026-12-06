@@ -1,11 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { hasPhone } from "./patterns";
 
 const PDF = new URL("../public/Ketan_Bhangale_CV.pdf", import.meta.url);
-
-// Same rule as content.test.ts; the real number never appears in this public repo.
-const PHONE = /\+?91[-\s]?\d{5}|\b\d{10}\b/;
 
 function pdfText(): string {
   try {
@@ -23,6 +21,6 @@ describe("public CV PDF", () => {
     expect(readFileSync(PDF).subarray(0, 4).toString()).toBe("%PDF");
     const text = pdfText();
     expect(text).toMatch(/ketan bhangale/i);
-    expect(text).not.toMatch(PHONE);
+    expect(hasPhone(text)).toBe(false);
   });
 });

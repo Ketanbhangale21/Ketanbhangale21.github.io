@@ -1,22 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { THEME_KEY, type Theme, nextTheme } from "@/lib/theme";
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme | null>(null);
+// The theme lives on <html data-theme>, set before paint by themeInitScript; watch it instead of copying it into state.
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
+const getTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+const getServerTheme = (): Theme | null => null;
 
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-  }, []);
+export function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
 
   const toggle = () => {
-    const t = nextTheme(theme ?? "light");
+    const t = nextTheme(theme ?? getTheme());
     document.documentElement.dataset.theme = t;
     try {
       localStorage.setItem(THEME_KEY, t);
     } catch {}
-    setTheme(t);
   };
 
   const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";

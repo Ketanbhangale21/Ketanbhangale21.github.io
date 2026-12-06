@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { describe, expect, it } from "vitest";
 import { caseStudies, earlierWork, education, experience, profile } from "@/content/site";
-import { FORBIDDEN, PHONE } from "./patterns";
+import { FORBIDDEN, hasPhone } from "./patterns";
 
 const cvHtml = readFileSync(new URL("../src/content/cv.html", import.meta.url), "utf8");
 const allContent = JSON.stringify({ profile, caseStudies, experience, education, earlierWork });
@@ -46,6 +46,16 @@ describe("experience matches the CV", () => {
   });
 });
 
+describe("claims match the CV", () => {
+  it("the Inbox metric keeps the CV's qualifiers (150+ s, ~12 s)", () => {
+    const text = load(cvHtml).text();
+    for (const q of ["150+ s", "~12 s"]) {
+      expect(text).toContain(q);
+      expect(caseStudies[0].results[0].value).toContain(q);
+    }
+  });
+});
+
 describe("public-safety rules", () => {
   it("no forbidden wording", () => {
     expect(allContent).not.toMatch(FORBIDDEN);
@@ -53,7 +63,17 @@ describe("public-safety rules", () => {
 
   it("no phone number", () => {
     for (const [name, text] of [["content", allContent], ["cv.html", cvHtml]] as const) {
-      expect(text, name).not.toMatch(PHONE);
+      expect(hasPhone(text), name).toBe(false);
     }
+  });
+});
+
+describe("guards", () => {
+  it("phone check catches common Indian formats", () => {
+    // Well-known dummy number, not a real one.
+    for (const s of ["9876543210", "98765 43210", "98765-43210", "+91 98765 43210", "(+91) 98765-43210", "+91-9876543210"]) {
+      expect(hasPhone(s), s).toBe(true);
+    }
+    for (const s of ["Aug 2026 – Present", "2017 – 2020", "150+ s → ~12 s", "300+ attendees"]) expect(hasPhone(s), s).toBe(false);
   });
 });

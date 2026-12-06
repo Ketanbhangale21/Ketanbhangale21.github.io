@@ -50,7 +50,7 @@ export const caseStudies: CaseStudy[] = [
       "Reviewed and merged teammates' features, including the role-grant and audit-log access model.",
     ],
     results: [
-      { value: "150 s → 12 s", label: "Inbox load for desk users, with identical visibility" },
+      { value: "150+ s → ~12 s", label: "Inbox load for desk users, with identical visibility" },
       { label: "Rebuilt RAG chat shipped to production in Nov 2026" },
       { label: "LLM cost visible per pipeline step in Langfuse" },
     ],

@@ -5,7 +5,7 @@ import { load, type CheerioAPI } from "cheerio";
 import { beforeAll, describe, expect, it } from "vitest";
 import { caseStudies, earlierWork, experience } from "@/content/site";
 import { themeInitScript } from "@/lib/theme";
-import { FORBIDDEN, PHONE } from "./patterns";
+import { FORBIDDEN, hasPhone } from "./patterns";
 
 const OUT = join(process.cwd(), "out");
 const pages = new Map<string, CheerioAPI>();
@@ -66,7 +66,9 @@ describe("static export", () => {
     for (const [page, $] of pages) {
       const text = $("body").text();
       expect(text, page).not.toMatch(FORBIDDEN);
-      expect($.html(), page).not.toMatch(PHONE);
+      // Full HTML has long internal digit runs, so check visible text plus every link target (catches tel: links).
+      const hrefs = $("[href]").map((_, el) => $(el).attr("href")).get().join(" ");
+      expect(hasPhone(`${text} ${hrefs}`), page).toBe(false);
     }
   });
 
