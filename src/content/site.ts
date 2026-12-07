@@ -27,7 +27,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/ketan-bhangale21/",
     github: "https://github.com/Ketanbhangale21",
     cv: "/Ketan_Bhangale_CV.pdf",
-    ragRepo: undefined as string | undefined,
+    ragRepo: "https://github.com/Ketanbhangale21/hybrid-vs-vector-retrieval" as string | undefined,
   },
 };
 
