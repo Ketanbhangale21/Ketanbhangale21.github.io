@@ -1,4 +1,7 @@
-// Every line comes from the CV (src/content/cv.html). Copy approved by Ketan, Dec 2026.
+// Every line comes from the CV (src/content/cv.html), except the retrieval experiment, which comes from its repo README.
+// Copy approved by Ketan, Dec 2026.
+
+const RAG_REPO = "https://github.com/Ketanbhangale21/hybrid-vs-vector-retrieval";
 
 export type CaseStudy = {
   slug: string;
@@ -27,7 +30,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/ketan-bhangale21/",
     github: "https://github.com/Ketanbhangale21",
     cv: "/Ketan_Bhangale_CV.pdf",
-    ragRepo: "https://github.com/Ketanbhangale21/hybrid-vs-vector-retrieval" as string | undefined,
+    ragRepo: RAG_REPO as string | undefined,
   },
 };
 
@@ -55,6 +58,29 @@ export const caseStudies: CaseStudy[] = [
       { label: "LLM cost visible per pipeline step in Langfuse" },
     ],
     stack: ["Python", "FastAPI", "PostgreSQL / pgvector", "LangChain", "LangGraph", "Azure OpenAI", "Azure Service Bus", "Microsoft Graph", "Langfuse", "React"],
+  },
+  {
+    slug: "hybrid-vs-vector-retrieval",
+    title: "Does adding BM25 to vector search help? A measured answer",
+    org: "Open-source experiment",
+    period: "Dec 2026",
+    oneLiner:
+      "A reproducible experiment on three public benchmarks that tests whether fusing keyword search (BM25) with vector search beats vector search alone, with a confidence interval on every comparison.",
+    problem:
+      "Every RAG team ends up debating whether to add keyword search to vector search, usually on intuition. I wanted a measured answer across different kinds of text, with every option given the same documents, queries and settings.",
+    built: [
+      "Compared BM25, dense retrieval (bge-small-en-v1.5) and reciprocal rank fusion on SciFact, FiQA-2018 and CQADupStack-unix: 2,020 test queries over about 110k documents.",
+      "Scored nDCG@10, Recall@100 and MRR@10 with a standard library and paired bootstrap 95% intervals; a difference whose interval crosses zero is reported as no clear difference, not a win.",
+      "Fixed the fusion setting (RRF, k = 60) before seeing any results, and showed weighted fusion only as a sensitivity curve, never as a tuned winner.",
+      "Checked BM25 against the published BEIR baselines (within about 0.01 nDCG@10) and made the whole run reproducible from a clean clone with one command: pinned dataset checksums and model revision, no API keys.",
+    ],
+    results: [
+      { value: "0 of 3", label: "Datasets where equal-weight hybrid clearly beat vector search alone" },
+      { label: "Hybrid scored clearly below dense on financial Q&A (−0.038 nDCG@10) and Unix questions (−0.043), with no clear difference on science claims" },
+      { label: "Takeaway: measure BM25 and dense separately on your own golden set before fusing them" },
+    ],
+    stack: ["Python", "bm25s", "sentence-transformers", "PyTorch", "ir-measures", "NumPy", "Matplotlib", "pytest", "GitHub Actions"],
+    link: { href: RAG_REPO, label: "github.com/Ketanbhangale21/hybrid-vs-vector-retrieval" },
   },
   {
     slug: "remedi-ecg",

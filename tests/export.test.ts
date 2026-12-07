@@ -47,7 +47,7 @@ describe("static export", () => {
     expect(broken).toEqual([]);
   });
 
-  it("home shows all three case studies, the full timeline and the earlier-work row", () => {
+  it("home shows every case study, the full timeline and the earlier-work row", () => {
     const $ = pages.get("/index.html")!;
     for (const id of ["work", "experience", "earlier", "contact"]) expect($(`#${id}`).length, id).toBe(1);
     const work = $("#work").text();

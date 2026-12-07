@@ -9,7 +9,7 @@ const allContent = JSON.stringify({ profile, caseStudies, experience, education,
 
 describe("case studies", () => {
   it("every case study has title, oneLiner, problem, ≥2 built items, ≥1 result, ≥3 stack items", () => {
-    expect(caseStudies).toHaveLength(3);
+    expect(caseStudies).toHaveLength(4);
     for (const c of caseStudies) {
       expect(c.title, c.slug).toBeTruthy();
       expect(c.oneLiner, c.slug).toBeTruthy();
@@ -24,7 +24,7 @@ describe("case studies", () => {
     const slugs = caseStudies.map((c) => c.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9-]+$/);
-    expect(slugs).toEqual(["logistics-ai-platform", "remedi-ecg", "vastuprad"]);
+    expect(slugs).toEqual(["logistics-ai-platform", "hybrid-vs-vector-retrieval", "remedi-ecg", "vastuprad"]);
   });
 
   it("external links are https", () => {
