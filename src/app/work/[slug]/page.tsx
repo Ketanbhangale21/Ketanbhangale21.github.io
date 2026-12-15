@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { CaseVisual } from "@/components/CaseVisual";
 import { Metric } from "@/components/Metric";
 import { World } from "@/components/World";
@@ -71,7 +72,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         {c.link && (
           <p>
             <a href={c.link.href} className="button">
-              {c.link.label} ↗
+              {/* A long address may break after a slash. */}
+              {c.link.label.split(/(?<=\/)/).map((part) => <Fragment key={part}>{part}<wbr /></Fragment>)} ↗
             </a>
           </p>
         )}

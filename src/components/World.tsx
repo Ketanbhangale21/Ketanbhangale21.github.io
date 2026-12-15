@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import index from "@/content/index.json";
 import { type Pixel, SCENES, type Scene, layout, random, world } from "@/lib/world";
 
@@ -76,8 +76,9 @@ void main() {
   float fog = clamp(1.0 - (z - D) / 7.5, 0.0, 1.0) * smoothstep(0.35, 1.1, z);
   color = rnd.y < 0.5 ? accent : rnd.y < 0.82 ? blue : rnd.y < 1.5 ? ink : rnd.y < 2.5 ? accent : rnd.y < 3.5 ? keyword : ink;
   if (mode == 1) {
-    // White spheres behind the white name would swallow it, so only the map keeps them.
-    if (rnd.y >= 0.82) color = mix(blue, color, rnd.y < 1.5 || rnd.y > 3.5 ? presence : 1.0);
+    // Only the map keeps its white and keyword-coloured spheres: white ones would swallow the white name,
+    // and the others are not the theme's colours, so drifting past the portrait they look like a mistake.
+    if (rnd.y >= 0.82) color = mix(blue, color, rnd.y < 1.5 || rnd.y > 2.5 ? presence : 1.0);
     // Smaller away from the map, and smaller still right in front of the camera, where they would hide the text.
     gl_PointSize = pixel * mix(min(rnd.z, 0.06), rnd.z, presence) * D / z * smoothstep(1.0, 2.6, z);
     alpha = clamp(fog * 1.3, 0.0, 1.0) * mix(ballA, ballB, k);
@@ -272,6 +273,7 @@ async function readPortrait(img: HTMLImageElement) {
  */
 export function World() {
   const host = useRef<HTMLDivElement>(null);
+  const [restored, setRestored] = useState(0);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -606,12 +608,17 @@ export function World() {
       pointer.ty = pointer.y;
     };
     addEventListener("pointermove", move, { passive: true });
-    const lost = () => {
+    // Phones take the graphics away from busy or hidden pages. A lost canvas is opaque white, so hide it, and start over once they are back.
+    const lost = (e: Event) => {
+      e.preventDefault();
       cancelAnimationFrame(frame);
       frame = -1;
+      canvas.style.visibility = "hidden";
       root.dataset.world = "off";
     };
+    const back = () => setRestored((n) => n + 1);
     canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", back);
 
     let left = false;
     const img = document.querySelector<HTMLImageElement>("img[data-portrait]");
@@ -648,12 +655,13 @@ export function World() {
       removeEventListener("pointermove", move);
       reduced.removeEventListener("change", wake);
       canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", back);
       world.wake = () => {};
       delete root.dataset.world;
       canvas.remove();
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, []);
+  }, [restored]);
 
   return <div className="world" ref={host} aria-hidden="true" />;
 }

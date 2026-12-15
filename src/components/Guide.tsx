@@ -130,6 +130,7 @@ export function Guide() {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
   const [gone, setGone] = useState(false);
+  const [restored, setRestored] = useState(0);
   const [tour, setTour] = useState(-1);
   const walker = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLButtonElement>(null);
@@ -215,6 +216,14 @@ export function Guide() {
       return;
     }
     button.append(canvas);
+    // See World: a lost canvas is hidden, and drawn afresh once the graphics are back.
+    const lost = (e: Event) => {
+      e.preventDefault();
+      canvas.style.visibility = "hidden";
+    };
+    const back = () => setRestored((n) => n + 1);
+    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", back);
     const p = gl.createProgram();
     for (const [type, source] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) {
       const s = gl.createShader(type)!;
@@ -334,10 +343,12 @@ export function Guide() {
       theme.disconnect();
       removeEventListener("pointermove", point);
       removeEventListener("resize", size);
+      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", back);
       canvas.remove();
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [gone]);
+  }, [gone, restored]);
 
   const grab = (e: Press<HTMLButtonElement>) => {
     press.current = { x: e.clientX, y: e.clientY, moved: false };

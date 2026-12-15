@@ -23,7 +23,7 @@
   --l-bg: #fefaf4; --l-panel: #ffffff; --l-raised: #f7e9d5; --l-accent: #984300; --l-blue: #7a1c17; --l-keyword: #0369a1;
 }
 :root {
-  color-scheme: light;
+  color-scheme: only light; /* "only": a phone that darkens light sites would recolour the page but not the 3D scene */
   --t-bg: var(--l-bg); --t-panel: var(--l-panel); --t-raised: var(--l-raised); --t-accent: var(--l-accent); --t-blue: var(--l-blue); --t-keyword: var(--l-keyword);
   --t-ink: #111522; --muted: #4d5464; --on-accent: #ffffff;
   --shadow: 0 24px 70px rgb(20 30 70 / 0.16);
@@ -59,7 +59,7 @@ body {
 /* Behind the content of <main>, which is its own stacking context. */
 .world { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .world canvas { display: block; width: 100%; height: 100%; }
-main, .site-footer { position: relative; z-index: 1; }
+main, .site-footer { position: relative; z-index: 1; overflow-x: clip; } /* parts that tilt in are briefly wider than a phone */
 a { color: inherit; }
 button { font: inherit; }
 button, summary, .map { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -80,7 +80,7 @@ main > section { padding: var(--gap) var(--margin) 0; }
 
 .button {
   display: inline-block; padding: 14px 24px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent);
-  font: 600 16px/1.2 var(--text); text-decoration: none; cursor: pointer; transition: scale 160ms var(--out), opacity 160ms;
+  font: 600 16px/1.2 var(--text); text-decoration: none; overflow-wrap: anywhere; cursor: pointer; transition: scale 160ms var(--out), opacity 160ms;
 }
 @media (hover: hover) { .button:hover { opacity: 0.88; } }
 .control {
@@ -91,12 +91,17 @@ main > section { padding: var(--gap) var(--margin) 0; }
 .control[aria-pressed="true"], .control:has(:checked) { background: var(--accent); color: var(--on-accent); }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* Header: no bar, only a soft fade so it never cuts the page with a line */
+/* Header: no bar, only a blur that ends softly, so it never cuts the page with a line. The stuck filter carries it down behind itself, solid, so no card text shows above the tabs. */
 .site-header {
   position: fixed; inset: 0 0 auto; z-index: 20; height: var(--head); display: flex; align-items: center; gap: 8px 28px;
   padding-inline: var(--margin);
 }
-.site-header::before { content: ""; position: absolute; inset: 0 0 -36px; z-index: -1; background: linear-gradient(var(--bg) 35%, transparent); opacity: 0.94; pointer-events: none; }
+.site-header::before, .filter::before {
+  content: ""; position: absolute; inset: 0 0 -4px; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: blur(14px); mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
+}
+.filter::before { inset: calc(-1 * var(--head) - 4px) auto -14px calc(-1 * var(--margin)); width: 100vw; background: var(--bg); opacity: 0; transition: opacity 200ms; }
+.filter[data-stuck]::before { opacity: 1; }
 .brand { font-weight: 600; text-decoration: none; }
 .site-header nav { display: flex; gap: 4px 24px; margin-left: auto; font-size: 15px; }
 .site-header nav a { padding-block: 10px; text-decoration: none; }
@@ -152,11 +157,12 @@ main > .numbers { padding-top: 12vh; padding-bottom: 18vh; }
 
 /* Work: a deck of cards. Work.tsx swings each one in over the last. */
 #work > h2 { margin-bottom: clamp(28px, 3vw, 44px); }
-.filter { position: sticky; top: calc(var(--head) + 4px); z-index: 5; display: flex; width: fit-content; max-width: 100%; gap: 4px; margin-bottom: 20px; padding: 5px; border-radius: 999px; background: var(--raised); overflow-x: auto; scrollbar-width: none; }
-.filter button { flex: none; padding: 10px 20px; border: 0; border-radius: 999px; background: none; color: inherit; font: 600 15px/1.2 var(--text); cursor: pointer; transition: background-color 250ms, color 250ms; }
+.filter { position: sticky; top: calc(var(--head) + 4px); z-index: 5; display: flex; width: fit-content; max-width: 100%; gap: 4px; margin-bottom: 20px; padding: 5px; border-radius: 999px; }
+.filter::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--raised); } /* over the blur */
+.filter button { padding: 10px 20px; border: 0; border-radius: 999px; background: none; color: inherit; font: 600 15px/1.2 var(--text); cursor: pointer; transition: background-color 250ms, color 250ms; }
 @media (hover: hover) { .filter button:hover { color: var(--accent); } }
 .filter button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.mark { display: block; height: 0; scroll-margin-top: calc(var(--head) + 62px); }
+.mark { display: block; height: 0; scroll-margin-top: 38px; } /* on top of the page's scroll padding: just under the filter */
 .slot { margin-bottom: 40vh; }
 .slot:last-child { margin-bottom: 0; }
 .panel {
@@ -174,8 +180,9 @@ main > .numbers { padding-top: 12vh; padding-bottom: 18vh; }
 .panel .button { margin-top: 8px; }
 .panel figcaption { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.45; }
 .panel figure > .control { margin-top: 18px; }
-@media (min-width: 901px) and (min-height: 700px) {
-  .slot { position: sticky; top: calc(var(--head) + 62px); }
+/* A card taller than the screen scrolls to its end before it holds still for the next one. Work.tsx measures --tall. */
+@media (prefers-reduced-motion: no-preference) {
+  .slot { position: sticky; top: min(var(--head) + 62px, 100svh - var(--tall, 9999px) - 16px); }
 }
 
 .track { display: block; border-radius: 999px; background: var(--raised); overflow: clip; }
@@ -377,7 +384,6 @@ main > .numbers { padding-top: 12vh; padding-bottom: 18vh; }
   .brand { margin-right: auto; }
   .site-header nav { order: 3; width: 100%; margin: 0; gap: 4px 18px; }
   .site-header nav a { flex: none; }
-  .site-header::before { inset: 0 0 -16px; background: linear-gradient(var(--bg) 70%, transparent); }
   :root { --head: 96px; }
   .hero-foot, .opening, .search, .lists, .roles li, .education, .education ul, .skills, .answers, .closing { grid-template-columns: 1fr; }
   .opening > p { justify-self: start; }
@@ -415,6 +421,9 @@ main > .numbers { padding-top: 12vh; padding-bottom: 18vh; }
   .hero-foot > div p { width: 100%; }
   .hero-foot .button { flex: none; }
   .numbers dd { font-size: 12.5vw; }
+  /* All the kinds of work fit side by side, one word above the other. */
+  .filter { width: 100%; padding: 4px; border-radius: 20px; }
+  .filter button { flex: 1 1 auto; width: min-content; padding: 7px 4px; border-radius: 16px; font-size: 13px; word-spacing: 100vw; /* a line for each word */ }
   .proof { grid-template-columns: 1fr; }
   .proof li { min-height: 130px; }
   .scores > div { grid-template-columns: 1fr; gap: 4px; }
@@ -422,7 +431,7 @@ main > .numbers { padding-top: 12vh; padding-bottom: 18vh; }
 
 @media (prefers-reduced-motion: reduce) {
   main > .hero { height: 100svh; min-height: 600px; }
-  * { transition-duration: 0.01ms !important; }
+  * { transition: none !important; } /* not a tiny duration: inherited colours then stick on a theme switch */
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -441,6 +450,7 @@ main > .numbers { padding-top: 12vh; padding-bottom: 18vh; }
   /* 150 s takes 7.5 s, 12 s takes 0.6 s. */
   .race .before i { animation: run 7.5s 0.4s linear both; }
   .race .after i { animation: run 0.6s 0.4s linear both; }
+  .race.wait .track i { animation-play-state: paused; }
   .ecg svg { animation: scroll 8s linear infinite; }
 
   /* Scroll-linked entrances. Browsers without view timelines just show everything. */

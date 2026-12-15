@@ -1,14 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { experiment } from "@/content/site";
 
 // 150 s and 12 s at 20x speed; the CSS animation uses the same numbers.
 function LoadRace() {
   const [run, setRun] = useState(0);
+  const figure = useRef<HTMLElement>(null);
+  // The race waits until it is on screen; otherwise it is over before anyone scrolls to it.
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => figure.current?.classList.toggle("wait", !e.isIntersecting), { threshold: 0.5 });
+    seen.observe(figure.current!);
+    return () => seen.disconnect();
+  }, []);
   return (
-    <figure className="race">
+    <figure className="race" ref={figure}>
       <div key={run} className="lanes">
         <div className="lane before">
           <p>Before <b>150+ s</b></p>
