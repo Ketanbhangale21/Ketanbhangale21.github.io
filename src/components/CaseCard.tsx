@@ -1,30 +1,24 @@
 import Link from "next/link";
 import type { CaseStudy } from "@/content/site";
-import { Metric } from "./Metric";
+import { CaseVisual } from "./CaseVisual";
 
 export function CaseCard({ c }: { c: CaseStudy }) {
-  const lead = c.results.find((r) => r.value);
   return (
-    <article className="card">
-      <div>
-        <p className="eyebrow">
-          {c.org} · {c.period}
-        </p>
+    <article className="panel">
+      <div className="panel-text">
         <h3>
-          <Link href={`/work/${c.slug}/`} className="stretched">
-            {c.title}
-          </Link>
+          <Link href={`/work/${c.slug}/`}>{c.title}</Link>
         </h3>
-        <p className="muted">{c.oneLiner}</p>
+        <p>{c.oneLiner}</p>
+        <p className="quiet">
+          {c.org}, {c.period}
+        </p>
+        <p className="quiet">{c.stack.slice(0, 6).join(", ")}</p>
+        <Link href={`/work/${c.slug}/`} className="button" aria-label={`Read the case study: ${c.title}`}>
+          Read the case study
+        </Link>
       </div>
-      <div className="card-side">
-        {lead && <Metric value={lead.value!} label={lead.label} />}
-        <ul className="chips" aria-label="Stack">
-          {c.stack.slice(0, 6).map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-      </div>
+      <CaseVisual slug={c.slug} />
     </article>
   );
 }

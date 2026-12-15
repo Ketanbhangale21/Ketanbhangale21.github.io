@@ -5,6 +5,10 @@ const RAG_REPO = "https://github.com/Ketanbhangale21/hybrid-vs-vector-retrieval"
 
 export type CaseStudy = {
   slug: string;
+  /** Two or three words, for places where the full title doesn't fit. */
+  short: string;
+  /** What sort of work it is: the label on the work filter, which also sets the site's theme. */
+  kind: string;
   title: string;
   org: string;
   period: string;
@@ -37,6 +41,8 @@ export const profile = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "logistics-ai-platform",
+    short: "Logistics AI",
+    kind: "AI platform",
     title: "Rebuilding RAG behind a golden-set evaluation",
     org: "Logistics AI Platform · Itomata",
     period: "Aug 2026 – Present",
@@ -61,6 +67,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "hybrid-vs-vector-retrieval",
+    short: "Retrieval experiment",
+    kind: "Search research",
     title: "Does adding BM25 to vector search help? A measured answer",
     org: "Open-source experiment",
     period: "Dec 2026",
@@ -84,6 +92,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "remedi-ecg",
+    short: "ReMeDi ECG",
+    kind: "Mobile health",
     title: "A multi-tenant telecardiology platform with offline ECG capture",
     org: "ReMeDi ECG (CardiVU PRO)",
     period: "Oct 2025 – Present",
@@ -105,6 +115,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "vastuprad",
+    short: "Vastuprad",
+    kind: "Multilingual web",
     title: "A trilingual business site with tested calculation tools",
     org: "Vastuprad · Freelance",
     period: "Nov 2026",
@@ -139,7 +151,93 @@ export const education = [
 ];
 
 export const earlierWork = [
-  { title: "Walaa Digital Insurance app", line: "React Native app on MVVM: onboarding, premium estimation, policies and claims; load failures cut by 20% before launch." },
-  { title: "Estimator Web App", line: "An AI scoping tool (Flutter Web, Langflow, LLMs) that turns plain-language requests into specs, timelines and effort breakdowns." },
-  { title: "Sales summit app", line: "A social event app for an internal sales summit, used by 300+ attendees: live photo feed, schedules, maps and access control." },
+  {
+    title: "Walaa Digital Insurance app",
+    line: "React Native app on MVVM: onboarding, premium estimation, policies and claims; load failures cut by 20% before launch.",
+    figure: "−20%",
+    figureLabel: "load failures before launch",
+    parts: ["Onboarding", "Premium estimation", "Policies", "Claims"],
+  },
+  {
+    title: "Estimator Web App",
+    line: "An AI scoping tool (Flutter Web, Langflow, LLMs) that turns plain-language requests into specs, timelines and effort breakdowns.",
+    figure: "1 request",
+    figureLabel: "in plain language becomes",
+    parts: ["Spec", "Timeline", "Effort breakdown"],
+  },
+  {
+    title: "Sales summit app",
+    line: "A social event app for an internal sales summit, used by 300+ attendees: live photo feed, schedules, maps and access control.",
+    figure: "300+",
+    figureLabel: "attendees",
+    parts: ["Live photo feed", "Schedules", "Maps", "Access control"],
+  },
+];
+
+// From the retrieval repo's README: nDCG@10, with the paired bootstrap 95% interval for hybrid minus dense.
+export const experiment = [
+  { dataset: "SciFact", about: "science claims", queries: 300, bm25: 0.676, dense: 0.713, hybrid: 0.72, diff: 0.007, low: -0.014, high: 0.028, verdict: "no clear difference" },
+  { dataset: "FiQA-2018", about: "financial Q&A", queries: 648, bm25: 0.238, dense: 0.404, hybrid: 0.365, diff: -0.038, low: -0.056, high: -0.02, verdict: "hybrid worse" },
+  { dataset: "CQADupStack unix", about: "Unix questions", queries: 1072, bm25: 0.27, dense: 0.388, hybrid: 0.345, diff: -0.043, low: -0.058, high: -0.027, verdict: "hybrid worse" },
+];
+
+export const numbers = [
+  { value: "~12 s", label: "Inbox load for desk users, down from 150+ s" },
+  { value: "2,020", label: "Test queries measured in an open retrieval experiment" },
+  { value: "5 roles", label: "Kept apart across hospitals on a telecardiology platform" },
+  { value: "300+", label: "Attendees on an internal sales summit app" },
+];
+
+export const searchQuestions = [
+  "How do you know the RAG answers are right?",
+  "What happens when the network drops?",
+  "Who is allowed to see which data?",
+  "Does hybrid search beat vector search?",
+  "Have you shipped mobile apps?",
+  "How do you keep production running?",
+];
+
+// Each skill is listed only where the case study above describes using it.
+export const skills: { name: string; slugs: string[] }[] = [
+  { name: "RAG and retrieval", slugs: ["logistics-ai-platform", "hybrid-vs-vector-retrieval"] },
+  { name: "Evaluation against known answers", slugs: ["logistics-ai-platform", "hybrid-vs-vector-retrieval", "vastuprad"] },
+  { name: "Agents and LLM pipelines", slugs: ["logistics-ai-platform"] },
+  { name: "Role-based access", slugs: ["logistics-ai-platform", "remedi-ecg"] },
+  { name: "React Native and device SDKs", slugs: ["remedi-ecg"] },
+  { name: "React and Next.js", slugs: ["logistics-ai-platform", "remedi-ecg", "vastuprad"] },
+  { name: "Cloud releases and operations", slugs: ["logistics-ai-platform", "remedi-ecg", "vastuprad"] },
+  { name: "Python", slugs: ["logistics-ai-platform", "hybrid-vs-vector-retrieval"] },
+];
+
+export const commonQuestions: { q: string; a: string; slug: string }[] = [
+  {
+    q: "How do you know a RAG answer is right?",
+    a: "I measure retrieval before changing it. On the logistics platform that meant a golden set built from real data, and a baseline to compare against, before re-architecting the RAG layer.",
+    slug: "logistics-ai-platform",
+  },
+  {
+    q: "Should I add keyword search to vector search?",
+    a: "Test both on your own data first. Over three public benchmarks and 2,020 queries, equal-weight hybrid never clearly beat vector search alone.",
+    slug: "hybrid-vs-vector-retrieval",
+  },
+  {
+    q: "What happens when the network drops?",
+    a: "On the ECG app, staff keep capturing. Readings wait in a local queue and sync when the network returns.",
+    slug: "remedi-ecg",
+  },
+  {
+    q: "How do you keep people out of each other's data?",
+    a: "With rules on the server as well as the screen. The ECG platform keeps five roles apart across hospitals with custom claims and strict security rules.",
+    slug: "remedi-ecg",
+  },
+  {
+    q: "What does running it in production involve?",
+    a: "Releases, migrations, a watchdog that restarts hung queue consumers, a recovery runbook for dead letters, and LLM cost split by pipeline step.",
+    slug: "logistics-ai-platform",
+  },
+  {
+    q: "Can an owner run a three-language site alone?",
+    a: "Vastuprad's owner publishes daily content without a developer, and one click translates it into Hindi and Marathi.",
+    slug: "vastuprad",
+  },
 ];

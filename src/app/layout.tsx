@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { profile } from "@/content/site";
 import { Footer } from "@/components/Footer";
+import { Guide } from "@/components/Guide";
 import { Header } from "@/components/Header";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
-const sans = Inter({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"] });
+const text = Geist({ variable: "--font-text", subsets: ["latin"] });
+const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["latin"], axes: ["opsz"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ketanbhangale21.github.io"),
@@ -17,14 +18,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${text.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
         <Header />
-        <main className="wrap">{children}</main>
+        <main>{children}</main>
         <Footer />
+        <Guide />
       </body>
     </html>
   );

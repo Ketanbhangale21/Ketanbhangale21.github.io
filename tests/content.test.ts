@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { describe, expect, it } from "vitest";
-import { caseStudies, earlierWork, education, experience, profile } from "@/content/site";
+import { caseStudies, commonQuestions, earlierWork, education, experience, profile, skills } from "@/content/site";
 import { FORBIDDEN, hasPhone } from "./patterns";
 
 const cvHtml = readFileSync(new URL("../src/content/cv.html", import.meta.url), "utf8");
-const allContent = JSON.stringify({ profile, caseStudies, experience, education, earlierWork });
+const allContent = JSON.stringify({ profile, caseStudies, experience, education, earlierWork, skills, commonQuestions });
 
 describe("case studies", () => {
   it("every case study has title, oneLiner, problem, ≥2 built items, ≥1 result, ≥3 stack items", () => {
