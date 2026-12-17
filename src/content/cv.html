@@ -3,9 +3,9 @@
 <title>Ketan Bhangale - Resume</title>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4; margin: 12mm 15mm 12mm 15mm; }
+  @page { size: A4; margin: 10mm 14mm 9mm 14mm; }
   * { box-sizing: border-box; }
-  body { font-family: "Open Sans", Arial, sans-serif; font-size: 9.9pt; line-height: 1.33; color: #111; margin: 0; }
+  body { font-family: "Open Sans", Arial, sans-serif; font-size: 9.6pt; line-height: 1.3; color: #111; margin: 0; }
   h1 { text-align: center; color: #4a86e8; font-size: 18pt; margin: 0; letter-spacing: .3px; }
   .title { text-align: center; font-weight: 700; font-size: 11pt; margin-top: 1px; }
   .contact { text-align: center; margin: 3px 0 2px; }
@@ -13,10 +13,10 @@
   li a { color: inherit; white-space: nowrap; }
   .contact { font-size: 9.6pt; }
   .proj, .role { break-after: avoid; }
-  h2 { color: #4a86e8; font-size: 10.6pt; margin: 11px 0 4px; text-transform: uppercase; }
+  h2 { color: #4a86e8; font-size: 10.6pt; margin: 9px 0 3px; text-transform: uppercase; }
   p { margin: 0 0 4px; text-align: justify; }
   ul { margin: 2px 0 6px; padding-left: 20px; }
-  li { margin: 0 0 3px; text-align: justify; }
+  li { margin: 0 0 2px; text-align: justify; }
   .role { margin: 6px 0 2px; }
   .proj { margin: 6px 0 2px; }
   .proj b { font-weight: 700; }
@@ -29,7 +29,7 @@
 <div class="contact">Mumbai, Maharashtra, India | ketanbhangale21@gmail.com | <a href="https://www.linkedin.com/in/ketan-bhangale21/">linkedin.com/in/ketan-bhangale21</a> | <a href="https://ketanbhangale21.github.io">ketanbhangale21.github.io</a> | <a href="https://github.com/Ketanbhangale21">github.com/Ketanbhangale21</a></div>
 
 <h2>Professional Summary</h2>
-<p>Principal AI Engineer with 3 years of production software experience, now building AI products that run in production: LLM and RAG pipelines over enterprise email with retrieval evaluation, agentic chat with role-based access control, and the Azure stack around them. Before AI, shipped React Native and React apps to the Play Store and App Store at Mphasis, a background that shapes how I build the user end of AI systems as much as the model end.</p>
+<p>Principal AI Engineer with 3 years of production software experience. Since August 2026 my main work has been a live AI system that reads a logistics company's email, pulls out shipment and invoice details, and answers staff questions with sources (LLMs, RAG, LangGraph, Azure). I built my first LLM tool at Mphasis in 2025, where I also shipped React Native and React apps to the Play Store and App Store, so I can build the screens people use as well as the AI behind them.</p>
 
 <h2>Core Technical Competencies</h2>
 <ul>
@@ -45,30 +45,22 @@
 
 <div class="proj"><b>Project: Logistics AI Platform</b> (Aug 2026 – Present) <span class="stack">Tech Stack: Python, FastAPI, PostgreSQL / pgvector, LangChain, LangGraph, Azure OpenAI, Azure Service Bus, Microsoft Graph, Langfuse, React</span></div>
 <ul>
-  <li><b>Production AI Platform:</b> Production LLM/RAG system for a freight-forwarding client. Inbound email arrives through Microsoft Graph webhooks and Azure Service Bus, LLMs classify intent and extract shipment, quotation and invoice details, and staff search everything through an agentic chat with citations.</li>
-  <li><b>RAG Architecture &amp; Evaluation:</b> Re-architected the RAG layer behind a facade with ports and enforced package boundaries, after building a real-data golden set and retrieval evaluation to baseline grounding first; shipped the rebuilt RAG chat to production in Nov 2026.</li>
-  <li><b>Access Control Performance:</b> Cut desk users' Inbox load from <b>150+ s to ~12 s</b> with identical visibility, and fixed mail-chain visibility rules (forwards, removals, drop-offs) so chat and dashboards show each user only the mail they are allowed to see.</li>
-  <li><b>LLM Reliability &amp; Observability:</b> Handled Azure OpenAI content-filter blocks so blocked mails no longer loop or dead-letter; named every LLM call so Langfuse splits cost by pipeline step; added a watchdog that restarts hung queue consumers.</li>
-  <li><b>License Enforcement:</b> Built a license kill switch with a backend gate and a suspended-state UI.</li>
-  <li><b>Production Operations:</b> Azure releases and release notes, Alembic migrations, a DLQ inspector and recovery runbook, a SQLite-to-Azure PostgreSQL migration, and a hardened Microsoft Graph client for reconciliation.</li>
-  <li><b>Code Review &amp; Delivery:</b> Reviewed and merged teammates' features, including the role-grant and audit-log access model; production rollout planning, client bug triage and requirements mapping.</li>
-</ul>
-
-<div class="proj avoid"><b>Project: ReMeDi ECG (CardiVU PRO)</b> (Oct 2025 – Present) <span class="stack">Tech Stack: React Native, TypeScript, Next.js 15, Firebase (Auth, Firestore, Cloud Functions, Storage), Razorpay, Reanimated, Tailwind CSS, ECharts, Firebase App Check, ABHA APIs</span></div>
-<ul>
-  <li><b>Multi-Tenant Architecture &amp; RBAC:</b> Architected a full-stack monorepo telecardiology platform (React Native app CardiVU PRO plus Next.js dashboards) on a multi-tenant Firestore model securing patient data across 5 roles (Super Admin, Hospital Admin, Doctor, Nurse, Cardiologist) with Firebase Auth custom claims and strict security rules.</li>
-  <li><b>Hardware Integration:</b> Integrated the iCare ECG hardware SDK via an Android native bridge (Intents/FileProvider) to capture live 12-lead ECG readings; phone OTP login, TPIN verification and subscription management.</li>
-  <li><b>Offline-First Sync:</b> Built an offline-first sync engine with local caching and write queues, so staff can capture ECGs in low-connectivity areas and data syncs when the network returns.</li>
-  <li><b>Backend, Payments &amp; Compliance:</b> Cloud Functions for automated PDF reports, encrypted TPIN management (bcrypt) and server-side Razorpay signature verification; ABHA API integration for provider registration.</li>
+  <li><b>Live AI System:</b> Production LLM/RAG system for a freight-forwarding client. Emails arrive through Microsoft Graph and Azure Service Bus, LLMs work out what each one is about and extract shipment, quotation and invoice details, and staff ask questions in a chat that shows its sources.</li>
+  <li><b>Faster Inbox:</b> Cut inbox loading for desk users from <b>150+ s to ~12 s</b> while everyone still sees exactly the same mail, and fixed the rules for forwards, removals and people leaving a thread, so each user sees only the mail they are allowed to see.</li>
+  <li><b>Better Answers (RAG):</b> Rebuilt the search layer behind the chat (RAG) as a separate, well-bounded module. First built a test set from real data (golden set) to measure whether answers were backed by sources; the rebuilt chat went live in Nov 2026.</li>
+  <li><b>Reliability &amp; Cost:</b> Stopped emails blocked by Azure OpenAI's content filter from looping or failing in the queue; named every LLM call so Langfuse shows the cost of each step; added a monitor that restarts stuck background workers.</li>
+  <li><b>Running It in Production:</b> Azure releases, release notes and database migrations (Alembic); a move from SQLite to Azure PostgreSQL; a tool and a written guide for recovering failed messages; and a more robust Microsoft Graph client for reconciling email.</li>
+  <li><b>Teamwork &amp; Client Work:</b> Reviewed and merged teammates' features, including role permissions and audit logs; planned the production rollout, sorted client bug reports and mapped requirements.</li>
+  <li><b>License Control:</b> Built a license switch that can suspend the product, enforced on the server, with a clear screen for suspended users.</li>
 </ul>
 
 <div class="role"><b>Mphasis</b> | <i>Associate Software Engineer (Mobile)</i> | India | Nov 2023 – Aug 2026</div>
 
 <div class="proj"><b>Project: Walaa Digital Insurance App</b> (Apr 2024 – Aug 2026) <span class="stack">Tech Stack: React Native, TypeScript, Redux Toolkit (RTK), Firebase, REST APIs, Axios</span></div>
 <ul>
-  <li><b>Architecture &amp; MVVM:</b> Architected the client app on the MVVM pattern, decoupling insurance business logic from UI components for clean testing boundaries and modular maintainability.</li>
-  <li><b>Insurance Core Modules:</b> Engineered onboarding, real-time premium estimation, policy lifecycle and secure document modules, with secure REST client wrappers for policies and claims and FCM push workflows for alerts and renewals.</li>
-  <li><b>Production Readiness:</b> Performance tuning, bundle size optimization and native profiling ahead of launch, reducing application load failures by 20%.</li>
+  <li><b>Clean App Structure:</b> Architected the client app on the MVVM pattern, keeping insurance rules separate from the screens so each can be tested and changed on its own.</li>
+  <li><b>Insurance Features:</b> Engineered onboarding, real-time premium estimates, policy management and secure document modules, with secure API connections for policies and claims and push notifications for alerts and renewals.</li>
+  <li><b>Faster, Steadier App:</b> Tuned performance and reduced app size ahead of launch, cutting application load failures by <b>20%</b>.</li>
   <li><b>AI-Accelerated Engineering:</b> Used AI coding tools (Cursor, Antigravity) to speed up prototyping, generate unit tests and refactor legacy TypeScript.</li>
 </ul>
 
@@ -82,10 +74,19 @@
   <li><b>Enterprise Delivery:</b> Built and shipped a social app for an internal sales summit used by <b>300+ attendees</b>: live photo feed, likes and comments, session timetables, venue maps, and access control with Firebase Auth and Firestore rules.</li>
 </ul>
 
+<h2>Part-Time Work</h2>
+<div class="proj avoid"><b>ReMeDi ECG (CardiVU PRO)</b> (Oct 2025 – Present) <span class="stack">Tech Stack: React Native, TypeScript, Next.js 15, Firebase (Auth, Firestore, Cloud Functions, Storage), Razorpay, Reanimated, Tailwind CSS, ECharts, Firebase App Check, ABHA APIs</span></div>
+<ul>
+  <li><b>Platform &amp; Patient Data:</b> Architected a full-stack heart-monitoring platform: a React Native app (CardiVU PRO) and Next.js dashboards. Each hospital's patient data is kept separate (multi-tenant), with access for 5 roles (Super Admin, Hospital Admin, Doctor, Nurse, Cardiologist) enforced by Firebase Auth and strict security rules.</li>
+  <li><b>ECG Device:</b> Connected the iCare ECG device to the app through an Android native bridge to capture live 12-lead ECG readings; phone OTP login, TPIN verification and subscription management.</li>
+  <li><b>Works Offline:</b> Built an offline-first sync engine, so staff can capture ECGs where the signal is weak and the data syncs when the network returns.</li>
+  <li><b>Backend &amp; Payments:</b> Cloud Functions for automated PDF reports, encrypted TPINs (bcrypt) and server-side checks of Razorpay payments; ABHA API integration for provider registration.</li>
+</ul>
+
 <h2>Independent Projects</h2>
 <div class="proj"><b>Hybrid vs Vector Retrieval</b> (Open-source experiment, Dec 2026) <span class="stack">Tech Stack: Python, bm25s, sentence-transformers, ir-measures, pytest</span></div>
 <ul>
-  <li style="text-align: left"><b>Measured Retrieval Study:</b> Compared BM25, vector search and reciprocal rank fusion on three BEIR datasets using nDCG@10 with paired bootstrap 95% confidence intervals; equal-weight hybrid never clearly beat vector search alone, and was clearly worse on two. Code: <a href="https://github.com/Ketanbhangale21/hybrid-vs-vector-retrieval">github.com/Ketanbhangale21/hybrid-vs-vector-retrieval</a></li>
+  <li style="text-align: left"><b>Measured Retrieval Study:</b> Tested keyword search (BM25), vector search and a mix of both on three public datasets (BEIR), scored with nDCG@10 and 95% confidence intervals. The equal mix never clearly beat vector search alone, and was clearly worse on two. Code: <a href="https://github.com/Ketanbhangale21/hybrid-vs-vector-retrieval">github.com/Ketanbhangale21/hybrid-vs-vector-retrieval</a></li>
 </ul>
 <div class="proj"><b>Vastuprad (vastuprad.com)</b> (Freelance, Nov 2026) <span class="stack">Tech Stack: Next.js 16, React 19, next-intl, Firebase (App Hosting, Firestore), Google Places API, Google Cloud Translation, Vitest</span></div>
 <ul>
